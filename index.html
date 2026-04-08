@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special for Joanita</title>
+    <style>
+        /* Styles Généraux et Arrière-plan */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        /* Conteneur principal */
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        h2 { margin-bottom: 20px; }
+
+        /* Style du champ de texte */
+        input {
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: none;
+            outline: none;
+            width: 70%;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        /* Style du bouton avec animation */
+        button {
+            padding: 12px 30px;
+            border-radius: 25px;
+            border: none;
+            background: #ff4b2b;
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 75, 43, 0.4);
+        }
+
+        /* Zone d'affichage des "yooo" */
+        #resultat {
+            margin-top: 25px;
+            max-height: 200px;
+            overflow-y: auto; /* Ajoute un scroll si c'est trop long */
+            padding: 10px;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            scrollbar-width: thin;
+        }
+
+        .yoo-text {
+            color: #fff;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+            display: inline-block;
+            margin: 2px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>✨ Bienvenue ✨</h2>
+        <p>Quel est votre nom ?</p>
+        
+        <input type="text" id="nomInput" placeholder="Entrez un nom...">
+        <br>
+        <button onclick="verifierNom()">Valider</button>
+
+        <div id="resultat"></div>
+    </div>
+
+    <script>
+        function verifierNom() {
+            const nom = document.getElementById('nomInput').value.trim();
+            const zoneResultat = document.getElementById('resultat');
+            
+            zoneResultat.innerHTML = "";
+
+            if (nom.toLowerCase() === "joanita") {
+                let contenu = "";
+                for (let i = 1; i <= 1000; i++) {
+                    contenu += `<span class="yoo-text">yooo</span> `;
+                }
+                zoneResultat.innerHTML = contenu;
+            } else if (nom === "") {
+                zoneResultat.innerHTML = "Oups, écris quelque chose !";
+            } else {
+                zoneResultat.innerHTML = "Désolé, seul le nom de ma bien aimée   <b>Joanita</b> débloque la surprise. 😉";
+            }
+        }
+    </script>
+
+</body>
+</html>
